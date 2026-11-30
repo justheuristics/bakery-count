@@ -70,7 +70,7 @@ The original doc lists 9 tickets; T10 and T11 were added after it was written.
 | T8b | 🟡 P2 | September 2026 price import + re-price of saved September entries (**bakery only**) | ✅ run against production 2 Oct 2026 — see "T8b" below |
 | T8c | 🟡 P2 | Month-agnostic version of T8b + "freeze" of months that were never price-stamped (**bakery only**) | ✅ done — July 2026 frozen on production 2 Oct 2026 (34,286 rows, total unchanged) |
 | T8d | 🟡 P2 | November 2026 price import + batch-add of 18 Buyer-confirmed items for the October count (**bakery only**) | ✅ November import run 2 Nov 2026; items: see "T8d" below |
-| T8e | 🟡 P2 | 20 new items for the November 2026 count, same batch-add as T8d (**bakery only**) | 🟡 files prepared 30 Nov 2026; live add not recorded yet, see "T8e" below |
+| T8e | 🟡 P2 | 20 new items for the November 2026 count, same batch-add as T8d (**bakery only**) | ✅ run and verified 30 Nov 2026, see "T8e" below |
 
 T1–T7, T10, T11 and T8a are done in both repos where applicable (T8a is bakery-only). **Bakery's T11 diverges from packaging's shape** — see T11's "What's done" section for why. **T8 proper (the recurring import mechanism) remains open** — T8a only applied one month's numbers, it did not build the upload UI.
 
@@ -500,11 +500,16 @@ Extractor: reproduces September's data and refuses a wrong-month zip. Nothing in
   not answer the "mismatch" sheet (45 live items) — the app is unchanged for those.
 - The app has no per-store items: every store sees the new items on its October count, not just store 65.
 
-### T8e — new items for November (prepared 30 Nov 2026)
+### T8e — new items for November (run 30 Nov 2026)
 
 Same process as T8d, no `app.js` change: `docs/new_items_2026-11.json` + matching `master_uom.json` entries, deploy,
-then button (ง) for 2026-11. Reviewed by the owner on 30 Nov 2026. **This section covers the files only; record the live
-add here once it has run and been verified** (expected: 396 → 416 live items).
+then button (ง) for 2026-11. Approved by the owner on 30 Nov 2026.
+
+**Run result (30 Nov 2026, 15:37, November open).** The owner signed in as admin on the live site; the add ran once through
+the app's own screens (preview: 20 to add, 0 errors). Checked against a fresh Firebase read: 396 → 416 items, all 20 match the
+batch file, the original 396 are identical to the backup taken just before, all 416 have a `master_uom.json` entry, the audit
+log has one `batchAddItems` entry (20), and a repeat preview had nothing to add. The add writes nothing to `entries/`; saved
+counts were not compared row by row. Restore point: `backups/masterData_items_20261130-153649_PRE_T8E_FINAL.json` (git-excluded).
 
 - **Sources:** only files shared in bakery-count chats (Buyer review workbook (2), including the item lists saved inside
   it; the request form; Code 206 November), the repo and live data. Owner rule: nothing from other projects' sessions.
