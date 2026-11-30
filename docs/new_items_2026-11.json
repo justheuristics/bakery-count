@@ -9,7 +9,7 @@
   "priceList": "docs/price_import_2026-11.json",
   "requestForm": "Form Bakery request (2).xlsx"
  },
- "rules": "Only sources shared in bakery-count chats, the repo and the app's live data. Code 206 Nov price wins where listed, otherwise the Buyer workbook. All prices EX VAT (VAT removed where the workbook shows it was added; two ASSUMED). A Sub Class number is never used as the Class; where used, it is mapped to a Class through Code 206. BEST GUESS classes are marked in classSource.",
+ "rules": "Only sources shared in bakery-count chats, the repo and the app's live data. Code 206 Nov price wins where listed, otherwise the Buyer workbook. All prices EX VAT (VAT removed where the workbook shows it was added; two ASSUMED). A Sub Class number is never used as the Class (one exception by owner decision: 228875); where used, it is mapped to a Class through Code 206. BEST GUESS classes are marked in classSource.",
  "items": [
   {
    "code": "141425",
@@ -141,7 +141,7 @@
    "sub_uom": "ปี๊บ",
    "price": 830.85,
    "priceSource": "buyer-review-2026-11",
-   "classSource": "BEST GUESS: store request form Class (differs from the item's Sub Class number, so not a Sub Class copy)",
+   "classSource": "store form + both item lists saved inside the shared request form (CLASS column)",
    "costSource": "Buyer",
    "packSource": "Buyer",
    "buyerSubClassIgnored": 10
@@ -155,7 +155,7 @@
    "sub_uom": "แพ็ค",
    "price": 115.0,
    "priceSource": "buyer-review-2026-11",
-   "classSource": "BEST GUESS: store request form Class (differs from the item's Sub Class number, so not a Sub Class copy)",
+   "classSource": "store form + both item lists saved inside the shared request form (CLASS column)",
    "costSource": "Buyer",
    "packSource": "Buyer",
    "buyerSubClassIgnored": 40
@@ -169,7 +169,7 @@
    "sub_uom": "แพ็ค",
    "price": 107.13,
    "priceSource": "buyer-review-2026-11",
-   "classSource": "BEST GUESS: store request form Class (differs from the item's Sub Class number, so not a Sub Class copy)",
+   "classSource": "store form + the Item_master_report.csv list saved in later versions of the request form (485); the list already in the first version says 422",
    "costSource": "Buyer",
    "packSource": "Buyer",
    "buyerSubClassIgnored": 27
@@ -183,7 +183,7 @@
    "sub_uom": "กรัม",
    "price": 235.42,
    "priceSource": "buyer-review-2026-11",
-   "classSource": "BEST GUESS: store request form Class (differs from the item's Sub Class number, so not a Sub Class copy)",
+   "classSource": "store form + the Item_master_report.csv list saved in later versions of the request form (485); the list already in the first version says 422",
    "costSource": "cost report saved in the Buyer workbook (EX VAT, roughly August-level prices) = store form",
    "packSource": "store form; name 500g x 2 agrees"
   },
@@ -242,6 +242,32 @@
    "costSource": "Buyer; ASSUMED EX VAT",
    "packSource": "Buyer",
    "buyerSubClassIgnored": 18
+  },
+  {
+   "code": "228875",
+   "name": "เมล็ดทานตะวันกะเทาะเปลือก 500 กรัม*1",
+   "cls": "70",
+   "packtype": "แพ็ค",
+   "pack_size": 500,
+   "sub_uom": "กรัม",
+   "price": 86.75,
+   "priceSource": "buyer-review-2026-11",
+   "classSource": "OWNER DECISION (30 Nov 2026): 70. Both item lists saved inside the shared request form (CLASS column) say CLASS 835, SUBCLASS 70 - review",
+   "costSource": "item lists saved in the Buyer workbook and request form (EX VAT); store form cost not used",
+   "packSource": "store form"
+  },
+  {
+   "code": "911985",
+   "name": "เอโร่โกลด์ ปังกระเทียมครีมชีส540ก",
+   "cls": "100",
+   "packtype": "ชิ้น",
+   "pack_size": 1,
+   "sub_uom": "ชิ้น",
+   "price": 155.0,
+   "priceSource": "buyer-review-2026-11",
+   "classSource": "store form + both item lists saved inside the shared request form (CLASS column)",
+   "costSource": "Buyer's 16 Oct item master = store form (EX VAT)",
+   "packSource": "owner (30 Nov 2026): ready-made bread, counted in pieces"
   }
  ]
 }
