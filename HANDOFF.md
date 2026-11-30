@@ -70,7 +70,7 @@ The original doc lists 9 tickets; T10 and T11 were added after it was written.
 | T8b | 🟡 P2 | September 2026 price import + re-price of saved September entries (**bakery only**) | ✅ run against production 2 Oct 2026 — see "T8b" below |
 | T8c | 🟡 P2 | Month-agnostic version of T8b + "freeze" of months that were never price-stamped (**bakery only**) | ✅ done — July 2026 frozen on production 2 Oct 2026 (34,286 rows, total unchanged) |
 | T8d | 🟡 P2 | November 2026 price import + batch-add of 18 Buyer-confirmed items for the October count (**bakery only**) | ✅ November import run 2 Nov 2026; items: see "T8d" below |
-| T8e | 🟡 P2 | 19 new items for the November 2026 count, same batch-add as T8d (**bakery only**) | 🟡 files prepared 30 Nov 2026; live add not recorded yet, see "T8e" below |
+| T8e | 🟡 P2 | 20 new items for the November 2026 count, same batch-add as T8d (**bakery only**) | 🟡 files prepared 30 Nov 2026; live add not recorded yet, see "T8e" below |
 
 T1–T7, T10, T11 and T8a are done in both repos where applicable (T8a is bakery-only). **Bakery's T11 diverges from packaging's shape** — see T11's "What's done" section for why. **T8 proper (the recurring import mechanism) remains open** — T8a only applied one month's numbers, it did not build the upload UI.
 
@@ -504,7 +504,7 @@ Extractor: reproduces September's data and refuses a wrong-month zip. Nothing in
 
 Same process as T8d, no `app.js` change: `docs/new_items_2026-11.json` + matching `master_uom.json` entries, deploy,
 then button (ง) for 2026-11. Reviewed by the owner on 30 Nov 2026. **This section covers the files only; record the live
-add here once it has run and been verified** (expected: 396 → 415 live items).
+add here once it has run and been verified** (expected: 396 → 416 live items).
 
 - **Sources:** only files shared in bakery-count chats (Buyer review workbook (2), including the item lists saved inside
   it; the request form; Code 206 November), the repo and live data. Owner rule: nothing from other projects' sessions.
@@ -519,9 +519,10 @@ add here once it has run and been verified** (expected: 396 → 415 live items).
   277740, 715591, 301950 (68) and 235682 (78), by joining Code 206 to the Buyer's saved Sub Classes (46 and 48 → 68, 18 → 78).
   `data.json`: 150645 corrected from 243 to 422.
 - **911985** is ready-made bread counted in pieces (ชิ้น / 1 / ชิ้น, owner).
-- **Pending (5, not added):** 802217 (the owner wants the latest Finance cost, not the Buyer's report, and none was found in
-  the shared files; Class is 825 in the form's saved list), 830442 (Class, cost, pack) and 50040020007 / 50040020006 /
-  50040070003 (real item numbers, Class, cost, pack). 873898 is still deferred: live 873989 already has November counts.
+- **802217** is at 160 by owner decision (30 Nov 2026): no Finance cost was found in the shared files, and the item lists saved
+  in the request form and the Buyer's workbook both say 160. Class 825 comes from the form's list.
+- **Pending (4, not added):** 830442 (Class, cost, pack) and 50040020007 / 50040020006 / 50040070003 (real item numbers,
+  Class, cost, pack). 873898 is still deferred: live 873989 already has November counts.
 - **Impact on open count pages (checked in `app.js`):** the item list loads once per page load, there is no listener on it and
   nothing forces a reload, and a save only writes items that page loaded. Stores must save **before** refreshing: there is no
   unsaved-changes warning.

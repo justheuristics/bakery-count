@@ -268,6 +268,19 @@
    "classSource": "store form + both item lists saved inside the shared request form (CLASS column)",
    "costSource": "Buyer's 16 Oct item master = store form (EX VAT)",
    "packSource": "owner (30 Nov 2026): ready-made bread, counted in pieces"
+  },
+  {
+   "code": "802217",
+   "name": "เกลือบริโภคไม่เสริมไอโอดีน 400 กรัม",
+   "cls": "825",
+   "packtype": "ขวด",
+   "pack_size": 400,
+   "sub_uom": "กรัม",
+   "price": 160.0,
+   "priceSource": "buyer-review-2026-11",
+   "classSource": "item list saved inside the shared request form (CLASS 825, SUBCLASS 30 SALT)",
+   "costSource": "owner (30 Nov 2026): 160, as in the item lists saved in the request form and the Buyer workbook (EX VAT); no Finance cost found; store form 199/185 not used",
+   "packSource": "store form; the form's saved item list also says 400 g"
   }
  ]
 }
