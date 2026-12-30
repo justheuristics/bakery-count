@@ -71,6 +71,7 @@ The original doc lists 9 tickets; T10 and T11 were added after it was written.
 | T8c | 🟡 P2 | Month-agnostic version of T8b + "freeze" of months that were never price-stamped (**bakery only**) | ✅ done — July 2026 frozen on production 2 Oct 2026 (34,286 rows, total unchanged) |
 | T8d | 🟡 P2 | November 2026 price import + batch-add of 18 Buyer-confirmed items for the October count (**bakery only**) | ✅ November import run 2 Nov 2026; items: see "T8d" below |
 | T8e | 🟡 P2 | 20 new items for the November 2026 count, same batch-add as T8d (**bakery only**) | ✅ run and verified 30 Nov 2026, see "T8e" below |
+| T8f | 🟡 P2 | 15 new items for the December 2026 count; 184923 counted per bottle (**bakery only**) | ✅ run and verified 30 Dec 2026, see "T8f" below |
 
 T1–T7, T10, T11 and T8a are done in both repos where applicable (T8a is bakery-only). **Bakery's T11 diverges from packaging's shape** — see T11's "What's done" section for why. **T8 proper (the recurring import mechanism) remains open** — T8a only applied one month's numbers, it did not build the upload UI.
 
@@ -532,6 +533,28 @@ counts were not compared row by row. Restore point: `backups/masterData_items_20
   nothing forces a reload, and a save only writes items that page loaded. Stores must save **before** refreshing: there is no
   unsaved-changes warning.
 - Items show for every store as soon as they are added, and stay for later months: don't add them again in December.
+
+### T8f — new items for December (run 30 Dec 2026)
+
+Same process as T8e, no `app.js` change: `docs/new_items_2026-12.json` + `master_uom.json` + `data.json`, deploy (`f5ad892`),
+then button (ง) for 2026-12. Approved by the owner on 30 Dec 2026; the owner signed in as admin and Claude clicked through
+the app's own screens.
+
+**Run result (December open, 5 stores had saved counts).** 416 → 431 items. Checked against a fresh Firebase read: all 15 match
+the batch file, the only change to the earlier 416 is 184923's `priceUom`, and every live item has a `master_uom.json` entry.
+The store count screen was not checked. Restore point: `backups/masterData_items_20261230-135603_PRE_DEC.json` (git-excluded).
+
+- **Source:** Buyer review workbook (3), sheet 1. New rows start at Excel row 52; rows 1–51 are unchanged from workbook (2).
+- **Class:** 366684 from Code 206; 886345, 186049, 827160, 857308 from item lists saved inside the request forms. 844709 and
+  183165 are 485 (the lists disagree, 422 earlier). **BEST GUESS, confirm with the Buyer:** 390329, 273113, 317337, 260269,
+  242414 (78; 242414 is the weakest) and 136723, 946802, 201371 (68).
+- **Units set by the owner:** 183165 แพ็ค/1; 186049 ถุง/5 กิโลกรัม; 827160 ถุง/1 กิโลกรัม; 857308 ถุง/850 กรัม.
+- **Prices:** treated as EX VAT. 136723, 273113, 946802, 201371, 317337, 260269 are assumed (cost not in any saved list).
+- **184923:** owner: it is a bottle. `packtype` ถุง → ขวด (473 กรัม, no ml unit in the app), `priceUom` → ขวด via ✏️ แก้ไข;
+  price stays 105.21 IN_VAT.
+- **Left as they are:** the other rows 52–90 codes already in the app, including where the workbook's unit or price differs.
+- **Still pending (4):** 830442, 50040020007, 50040020006, 50040070003.
+- Don't add these items again in January.
 
 ## Departures from the original plan doc
 
